@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보보졍이 | 배터리 전극 엔지니어</title>
+  <meta name="description" content="배터리 전극 엔지니어 보보졍이의 프로필 웹사이트" />
+
+  <!-- 다크모드 깜빡임 방지: 페이지가 그려지기 전에 테마 적용 -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans KR"', 'system-ui', 'sans-serif'] },
+          colors: {
+            // 스틸 블루 · 네이비 · 틸 팔레트 (style.css와 같은 값)
+            brand: { DEFAULT: '#1e5aa8', light: '#6fa3e0', dark: '#0f2a44' },
+            accent: { DEFAULT: '#14a3b4', light: '#4fd1dc' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased transition-colors duration-300">
+
+  <!-- ===== 헤더 + 네비게이션 ===== -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 bg-white dark:bg-slate-950 border-b border-slate-200/70 dark:border-slate-800 transition-shadow duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
+      <!-- 로고 -->
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full grid place-items-center bg-brand text-white shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <span class="text-2xl sm:text-3xl font-black tracking-tight text-slate-700 dark:text-white">보보졍이</span>
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <ul class="hidden md:flex flex-1 justify-end items-center gap-6 lg:gap-10 text-lg font-medium">
+        <li><a href="#home" class="nav-link">홈</a></li>
+        <li><a href="#about" class="nav-link">소개</a></li>
+        <li><a href="#skills" class="nav-link">기술</a></li>
+        <li><a href="#projects" class="nav-link">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link">연락처</a></li>
+      </ul>
+
+      <div class="flex items-center gap-1 sm:gap-3 shrink-0 md:pl-6 md:border-l md:border-slate-200 md:dark:border-slate-700">
+        <!-- 연락하기 (틸 포인트) -->
+        <a href="#contact" class="hidden lg:inline-flex items-center gap-1.5 font-medium text-accent dark:text-accent-light hover:opacity-80 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
+          연락하기
+        </a>
+
+        <!-- 다크모드 토글 -->
+        <button id="theme-toggle" type="button" aria-label="다크모드 전환"
+          class="w-11 h-11 rounded-full grid place-items-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-6 h-6 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+
+        <!-- 모바일 햄버거 -->
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"
+          class="md:hidden w-11 h-11 rounded-full grid place-items-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <ul class="max-w-6xl mx-auto px-4 py-3 flex flex-col text-lg font-medium">
+        <li><a href="#home" class="nav-link block">홈</a></li>
+        <li><a href="#about" class="nav-link block">소개</a></li>
+        <li><a href="#skills" class="nav-link block">기술</a></li>
+        <li><a href="#projects" class="nav-link block">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link block">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero: 꽉 찬 배경 + 왼쪽 정렬 큰 문구 ===== -->
+    <section id="home" class="hero relative min-h-screen flex items-end overflow-hidden pt-20">
+      <!-- CSS로 그린 배터리 셀 배경 (원근감을 위해 멀수록 작고 흐리게) -->
+      <div class="hero-cells" aria-hidden="true">
+        <span class="bokeh" style="left:62%;top:18%;--s:90px"></span>
+        <span class="bokeh" style="left:78%;top:30%;--s:60px"></span>
+        <span class="bokeh" style="left:48%;top:10%;--s:50px"></span>
+        <span class="bokeh" style="left:88%;top:12%;--s:110px"></span>
+
+        <span class="cell" style="left:4%;bottom:64%;--w:4vw;--blur:6px"></span>
+        <span class="cell" style="left:51%;bottom:50%;--w:5.5vw;--blur:4px"></span>
+        <span class="cell" style="left:58%;bottom:24%;--w:9vw;--blur:1px"></span>
+        <span class="cell" style="left:72%;bottom:2%;--w:12vw;--blur:0px"></span>
+        <span class="cell" style="left:87%;bottom:-16%;--w:14vw;--blur:0px"></span>
+        <span class="cell" style="left:89%;bottom:54%;--w:5vw;--blur:5px"></span>
+      </div>
+      <!-- 글자가 잘 읽히도록 왼쪽을 어둡게 -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 pb-24 sm:pb-32 reveal">
+        <p class="text-sm sm:text-base font-bold tracking-[0.25em] text-accent-light">BATTERY ELECTRODE ENGINEER</p>
+
+        <h1 class="mt-4 text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[1.05] text-white drop-shadow-lg">
+          CHARGING<br />EVERY DAY
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg sm:text-xl text-white/90 drop-shadow">
+          배터리 전극 엔지니어 <strong class="text-white">보보졍이</strong>입니다.
+          회사에서는 전극을, 집에서는 아들과의 하루를 정성껏 만들어 가요.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
+          <a href="#projects" class="btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn-ghost">연락하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="py-24 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow reveal">ABOUT</p>
+        <h2 class="section-title reveal">소개</h2>
+
+        <div class="mt-12 grid lg:grid-cols-5 gap-10 items-center">
+          <div class="lg:col-span-3 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400 reveal">
+            <p>
+              안녕하세요! 충북 <strong class="text-slate-900 dark:text-white">청주</strong>에 살고 있는
+              <strong class="text-slate-900 dark:text-white">38세</strong> 배터리 전극 엔지니어 보보졍이입니다.
+            </p>
+            <p>
+              회사에서는 배터리 성능을 좌우하는 전극을 더 좋게 만들기 위해 고민하고,
+              집에서는 <strong class="text-slate-900 dark:text-white">아들 한 명</strong>을 둔 아빠로서
+              하루하루 열심히 살아가고 있어요.
+            </p>
+            <p>
+              요즘은 웹 개발에도 관심이 생겨 HTML, CSS, JavaScript를 배우며
+              직접 이것저것 만들어 보고 있습니다.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 gap-4">
+            <div class="info-card reveal">
+              <span class="text-3xl">🎂</span>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">나이</p>
+                <p class="font-bold text-slate-900 dark:text-white">38세</p>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="text-3xl">📍</span>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">사는 곳</p>
+                <p class="font-bold text-slate-900 dark:text-white">청주</p>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="text-3xl">👨‍👦</span>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">가족</p>
+                <p class="font-bold text-slate-900 dark:text-white">아들 한 명의 아빠</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="py-24 sm:py-28 bg-white dark:bg-slate-900/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow reveal">SKILLS</p>
+        <h2 class="section-title reveal">기술 스택</h2>
+
+        <div class="mt-12 grid sm:grid-cols-3 gap-6">
+          <div class="card p-7 reveal">
+            <div class="w-12 h-12 rounded-lg grid place-items-center bg-blue-50 text-brand dark:bg-brand/20 dark:text-brand-light font-black">&lt;/&gt;</div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900 dark:text-white">HTML</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">웹 페이지의 뼈대를 의미 있게 구성해요.</p>
+          </div>
+          <div class="card p-7 reveal">
+            <div class="w-12 h-12 rounded-lg grid place-items-center bg-slate-100 text-brand-dark dark:bg-slate-700/40 dark:text-slate-200 font-black">{ }</div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900 dark:text-white">CSS</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">반응형 레이아웃과 깔끔한 디자인을 입혀요.</p>
+          </div>
+          <div class="card p-7 reveal">
+            <div class="w-12 h-12 rounded-lg grid place-items-center bg-cyan-50 text-accent dark:bg-accent/15 dark:text-accent-light font-black">JS</div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900 dark:text-white">JavaScript</h3>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">클릭, 스크롤 같은 움직임을 더해요.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 card p-7 reveal">
+          <h3 class="font-bold text-slate-900 dark:text-white">🔋 직무 역량 · 배터리 전극 공정</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="tag">믹싱</span>
+            <span class="tag">코팅</span>
+            <span class="tag">압연</span>
+            <span class="tag">슬리팅</span>
+            <span class="tag">공정 품질 관리</span>
+            <span class="tag">데이터 분석</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="py-24 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow reveal">PROJECTS</p>
+        <h2 class="section-title reveal">프로젝트</h2>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 reveal">직접 만들었거나 만들고 있는 것들이에요.</p>
+
+        <!-- 카드는 script.js의 projects 배열에서 만들어져요 -->
+        <div id="project-list" class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="py-24 sm:py-28 bg-white dark:bg-slate-900/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="eyebrow reveal">CONTACT</p>
+        <h2 class="section-title reveal">연락처</h2>
+
+        <div class="mt-12 card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 reveal">
+          <div>
+            <p class="text-lg text-slate-600 dark:text-slate-400">궁금한 점이나 하고 싶은 이야기가 있다면 편하게 연락 주세요!</p>
+            <p class="mt-3 text-2xl sm:text-3xl font-bold gradient-text break-all">bbje@gmail.com</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 shrink-0">
+            <a href="mailto:bbje@gmail.com" class="btn-primary">메일 보내기</a>
+            <button id="copy-email" type="button" class="btn-outline" data-email="bbje@gmail.com">이메일 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="bg-brand-dark text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="font-bold text-white">보보졍이</p>
+      <p>© 2026 보보졍이. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
